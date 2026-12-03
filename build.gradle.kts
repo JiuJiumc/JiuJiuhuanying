@@ -283,11 +283,11 @@ fun versionMetadata(): String {
         return ""
     }
 
-    if (grgit == null) return ""
-    val head = grgit.head()
+    val repository = extensions.findByName("grgit") as? org.ajoberstar.grgit.Grgit ?: return ""
+    val head = repository.head()
     var id = head.abbreviatedId
 
-    if (!grgit.status().isClean) {
+    if (!repository.status().isClean) {
         id += ".dirty"
     }
 
@@ -312,8 +312,9 @@ fun readChangelog(version: String): String {
     }
 
     if (out.isBlank()) {
-        if (grgit == null) out.append("CustomJoinMessages maintenance source $version")
-        else out.append("[${grgit.head().abbreviatedId}](${grgit.remote.list().first().url}/commit/${grgit.head().id}): ${grgit.head().fullMessage}")
+        val repository = extensions.findByName("grgit") as? org.ajoberstar.grgit.Grgit
+        if (repository == null) out.append("CustomJoinMessages maintenance source $version")
+        else out.append("[${repository.head().abbreviatedId}](${repository.remote.list().first().url}/commit/${repository.head().id}): ${repository.head().fullMessage}")
     }
 
     return out.toString().trim()
