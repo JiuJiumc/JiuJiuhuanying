@@ -19,6 +19,7 @@ softdepend:
   - SuperVanish
   - VanishNoPacket
   - Vault
+  - LuckPerms
   - VelocityVanish
 
 permissions:

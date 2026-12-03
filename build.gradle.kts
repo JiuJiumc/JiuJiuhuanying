@@ -37,6 +37,9 @@ repositories {
 }
 
 dependencies {
+    compileOnly("net.luckperms:api:5.5")
+    testImplementation("net.luckperms:api:5.5")
+    testImplementation("org.mockito:mockito-core:5.21.0")
     compileOnly(files("dependencies/JiuJiuLib.jar"))
     compileOnly(files("dependencies/SuperVanish-api-reference.jar"))
     testImplementation(files("dependencies/SuperVanish-api-reference.jar"))
@@ -280,6 +283,7 @@ fun versionMetadata(): String {
         return ""
     }
 
+    if (grgit == null) return ""
     val head = grgit.head()
     var id = head.abbreviatedId
 
@@ -308,7 +312,8 @@ fun readChangelog(version: String): String {
     }
 
     if (out.isBlank()) {
-        out.append("[${grgit.head().abbreviatedId}](${grgit.remote.list().first().url}/commit/${grgit.head().id}): ${grgit.head().fullMessage}")
+        if (grgit == null) out.append("CustomJoinMessages maintenance source $version")
+        else out.append("[${grgit.head().abbreviatedId}](${grgit.remote.list().first().url}/commit/${grgit.head().id}): ${grgit.head().fullMessage}")
     }
 
     return out.toString().trim()
